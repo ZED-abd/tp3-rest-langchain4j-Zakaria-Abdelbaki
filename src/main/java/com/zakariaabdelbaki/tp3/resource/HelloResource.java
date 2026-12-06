@@ -2,6 +2,7 @@ package com.zakariaabdelbaki.tp3.resource;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 
@@ -9,13 +10,15 @@ import jakarta.ws.rs.core.MediaType;
 public class HelloResource {
 
     /**
-     * Premier test de routage : renvoie un simple message texte.
+     * Lit le prénom passé dans l'URL et l'affiche dans la salutation.
      *
-     * @return "Hello, World!"
+     * @param nom le prénom reçu dans le chemin
+     * @return la salutation incluant le prénom
      */
     @GET
+    @Path("personnes/{nom}")
     @Produces(MediaType.TEXT_PLAIN)
-    public String hello() {
-        return "Hello, World!";
+    public String hello(@PathParam("nom") String nom) {
+        return "Hello, " + nom + "!";
     }
 }
