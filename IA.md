@@ -20,3 +20,7 @@
 - **Mon prompt** : J’ai partagé mes résultats PowerShell avec l’agent pour vérifier pourquoi les requêtes avec `nb=0` et `nb=abc` renvoyaient encore `200`.
 - **Réponse / action de l’IA** : L’agent a comparé la classe déployée au code local. Il a constaté que Payara utilisait encore un ancien WAR qui ignorait `nb`. Il m’a montré comment récupérer Maven depuis l’archive locale, reconstruire le WAR et redéployer `tp3-zakaria`.
 - **Ce que j’ai fait ensuite** : J’ai recompilé et redéployé l’application. Les deux requêtes invalides ont ensuite renvoyé `400 Bad Request`. Le test Gemini effectué auparavant sur Nice avait donné `200 OK`, deux lieux à visiter et un prix moyen de `25 EUR`. J’ai enregistré le code de Gemini et du bonus dans le commit `3898134`. Le plafond d’appels Gemini a été dépassé et le résultat à quatre lieux reste à valider.
+
+## Ce que j’ai compris grâce à l’aide de l’IA
+
+J’ai compris que Payara doit avoir accès à GEMINI_KEY dans son propre environnement. J’ai aussi compris qu’après une modification du code Java, je dois recompiler et redéployer le WAR avant de tester. Je l’ai constaté avec nb. L’ancienne version renvoyait 200 même pour des valeurs invalides. Après le redéploiement, nb=0 et nb=abc ont renvoyé 400, car mon code vérifie le paramètre avant d’appeler Gemini.
